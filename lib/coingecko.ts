@@ -98,7 +98,7 @@ export async function poolLists(): Promise<PoolList[]> {
   const results = await Promise.allSettled(
     LISTS.map((path) =>
       unstable_cache(async (): Promise<PoolList> => ({ pools: parsePools(await get(path)), fetchedAt: new Date().toISOString() }),
-        ["pools-v1", path, String(slot)], { revalidate: 3 * HOUR })()
+        ["pools-v2", path, String(slot)], { revalidate: 3 * HOUR })()
     )
   );
   const ok = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
